@@ -72,11 +72,11 @@ def generate_project_pdf(project_name, client_name, stats, entries_df):
     pdf.set_font('Arial', '', 12)
     pdf.set_x(15)
     pdf.cell(40, 8, f"{stats['hours']:.2f} h", 0, 0, 'C')
-    pdf.cell(40, 8, f" CHF{stats['expenses']:,.2f}", 0, 0, 'C')
-    pdf.cell(40, 8, f" CHF{stats['travel']:,.2f}", 0, 0, 'C')
+    pdf.cell(40, 8, f"${stats['expenses']:,.2f}", 0, 0, 'C')
+    pdf.cell(40, 8, f"${stats['travel']:,.2f}", 0, 0, 'C')
     
     pdf.set_font('Arial', 'B', 12)
-    pdf.cell(45, 8, f" CHF{stats['total_cost']:,.2f}", 0, 1, 'C')
+    pdf.cell(45, 8, f"${stats['total_cost']:,.2f}", 0, 1, 'C')
     pdf.ln(15)
 
     # --- ITEMIZED ENTRIES TABLE ---
@@ -100,11 +100,23 @@ def generate_project_pdf(project_name, client_name, stats, entries_df):
             fill = 245 if alternate else 255
             pdf.set_fill_color(fill, fill, fill)
             
-            # Format Date -> DD-MM-YYYY
-            date_str = str(row['date'])
-            if 'T' in date_str: date_str = date_str.split('T')[0]
-            date_str = datetime.strptime(date_str, '%Y-%m-%d').strftime('%d-%m-%Y')
+            # --- FIX: Robust Date Handling ---
+            raw_date = str(row['date'])
             
+            # Clean up the date string (remove time if present)
+            if 'T' in raw_date:
+                date_only = raw_date.split('T')[0]
+            elif ' ' in raw_date:
+                date_only = raw_date.split(' ')[0]
+            else:
+                date_only = raw_date
+            
+            # Attempt to reformat to DD.MM.YYYY, fallback to YYYY-MM-DD if it fails
+            try:
+                date_str = datetime.strptime(date_only, '%Y-%m-%d').strftime('%d.%m.%Y')
+            except ValueError:
+                date_str = date_only
+
             # Format Desc (truncate if too long)
             desc = str(row['description'])
             if len(desc) > 60: desc = desc[:57] + "..."
@@ -112,13 +124,13 @@ def generate_project_pdf(project_name, client_name, stats, entries_df):
             # Format Value/Cost
             if row['type'] == 'Time':
                 val_str = f"{row['value']}h"
-                cost_str = f" CHF{row['cost']:,.2f}"
+                cost_str = f"${row['cost']:,.2f}"
             elif row['type'] == 'Travel':
                 val_str = f"{row['value']}km"
-                cost_str = f" CHF{row['cost']:,.2f}"
+                cost_str = f"${row['cost']:,.2f}"
             else:
                 val_str = "-"
-                cost_str = f" CHF{row['cost']:,.2f}"
+                cost_str = f"${row['cost']:,.2f}"
 
             # Render Row
             pdf.cell(30, 7, date_str, 1, 0, 'C', 1)
