@@ -1,0 +1,42 @@
+/* Main App Background */
+.stApp {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* CARD COMPONENT */
+.css-card {
+    background-color: var(--secondary-background-color);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(128, 128, 128, 0.2); 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+/* METRIC CARDS */
+div[data-testid="stMetric"] {
+    background-color: var(--secondary-background-color);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+div[data-testid="stMetric"] label {
+    color: var(--text-color);
+}
+
+div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
+    color: var(--primary-color);
+}
+
+/* Sidebar Styling */
+section[data-testid="stSidebar"] {
+    background-color: var(--secondary-background-color);
+    border-right: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.block-container {
+    padding-top: 2rem;
+}
