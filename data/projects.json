@@ -1,0 +1,13 @@
+[
+    {
+        "id": 1,
+        "name": "Fabia",
+        "client": "",
+        "budget": 1000.0,
+        "hourly_rate": 100.0,
+        "travel_rate": 0.6,
+        "is_archived": false,
+        "is_default": false,
+        "created_at": "2026-01-29"
+    }
+]
